@@ -110,7 +110,7 @@ module.exports = async function handler(req, res) {
               <table cellpadding="0" cellspacing="0">
                 <tr>
                   <td style="background:#c0392b;border-radius:6px;">
-                    <a href="https://indosecure.in" style="display:inline-block;padding:12px 24px;font-size:13px;font-weight:500;color:#fff;text-decoration:none;letter-spacing:0.04em;">Visit indosecure.in →</a>
+                    <a href="https://indosec.in" style="display:inline-block;padding:12px 24px;font-size:13px;font-weight:500;color:#fff;text-decoration:none;letter-spacing:0.04em;">Visit indosec.in →</a>
                   </td>
                 </tr>
               </table>
@@ -121,7 +121,7 @@ module.exports = async function handler(req, res) {
           <tr>
             <td style="padding:20px 40px;border-top:1px solid #1e1e1c;">
               <p style="margin:0 0 6px;font-size:12px;color:#44403c;">
-                © 2026 IndoSecure · Built in India 🇮🇳 · <a href="https://indosecure.in" style="color:#57534e;text-decoration:none;">indosecure.in</a>
+                © 2026 IndoSecure · Built in India 🇮🇳 · <a href="https://indosec.in" style="color:#57534e;text-decoration:none;">indosec.in</a>
               </p>
               <p style="margin:0;font-size:11px;color:#3a3835;">
                 Author: Apoorv Rathore · <a href="mailto:apoorvrathore13@gmail.com" style="color:#57534e;text-decoration:none;">apoorvrathore13@gmail.com</a>
@@ -136,7 +136,7 @@ module.exports = async function handler(req, res) {
 </body>
 </html>
       `,
-      text: `You're on the IndoSecure waitlist!\n\nThanks for joining. You'll get early access before public launch — free beta, no credit card.\n\nVisit: https://indosecure.in\n\n© 2026 IndoSecure\nAuthor: Apoorv Rathore · apoorvrathore13@gmail.com`
+      text: `You're on the IndoSecure waitlist!\n\nThanks for joining. You'll get early access before public launch — free beta, no credit card.\n\nVisit: https://indosec.in\n\n© 2026 IndoSecure\nAuthor: Apoorv Rathore · apoorvrathore13@gmail.com`
     });
 
     return res.status(200).json({ ok: true });
