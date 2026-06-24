@@ -126,88 +126,12 @@ const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 
 // ── 3D Card Tilt Engine ──
 (function init3DTilt() {
-  if (isTouch) return;
-
-  // Apply tilt to any element with class tilt-card
-  function applyTilt(el, maxTilt = 12, scale = 1.03) {
-    el.classList.add('tilt-card');
-    // add shine layer
-    const shine = document.createElement('div');
-    shine.className = 'tilt-shine';
-    el.appendChild(shine);
-
-    el.addEventListener('mousemove', e => {
-      const r   = el.getBoundingClientRect();
-      const cx  = r.left + r.width  / 2;
-      const cy  = r.top  + r.height / 2;
-      const dx  = (e.clientX - cx) / (r.width  / 2);   // -1 to 1
-      const dy  = (e.clientY - cy) / (r.height / 2);
-      const rx  = -dy * maxTilt;
-      const ry  =  dx * maxTilt;
-      const mxPct = ((e.clientX - r.left) / r.width  * 100).toFixed(1) + '%';
-      const myPct = ((e.clientY - r.top)  / r.height * 100).toFixed(1) + '%';
-      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(${scale},${scale},${scale})`;
-      shine.style.background = `radial-gradient(circle at ${mxPct} ${myPct}, rgba(255,255,255,0.22) 0%, transparent 65%)`;
-    });
-
-    el.addEventListener('mouseleave', () => {
-      el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
-      el.style.transition = 'transform 0.55s cubic-bezier(0.23,1,0.32,1)';
-      setTimeout(() => { el.style.transition = ''; }, 560);
-    });
-
-    el.addEventListener('mouseenter', () => {
-      el.style.transition = 'transform 0.08s linear';
-    });
-  }
-
-  // Cards to tilt
-  document.querySelectorAll('.cap-card').forEach(el => applyTilt(el, 10, 1.03));
-  document.querySelectorAll('.rm-card').forEach(el => applyTilt(el, 7, 1.02));
-  document.querySelectorAll('.faq-item').forEach(el => applyTilt(el, 4, 1.01));
-
-  // Terminal gets a gentle tilt too
-  const term = document.querySelector('.terminal');
-  if (term) applyTilt(term, 5, 1.01);
+  // Disabled tilt effect
 })();
 
 // ── Hero Parallax ──
 (function initHeroParallax() {
-  if (isTouch) return;
-  const hero  = document.querySelector('.hero');
-  const inner = document.querySelector('.hero-inner');
-  if (!hero || !inner) return;
-
-  inner.style.transformStyle = 'preserve-3d';
-  inner.style.perspective = '1000px';
-
-  document.addEventListener('mousemove', e => {
-    const cx = window.innerWidth  / 2;
-    const cy = window.innerHeight / 2;
-    const dx = (e.clientX - cx) / cx;  // -1 to 1
-    const dy = (e.clientY - cy) / cy;
-
-    // Subtle whole-scene tilt
-    inner.style.transform = `perspective(1000px) rotateY(${dx * 4}deg) rotateX(${-dy * 3}deg)`;
-    inner.style.transition = 'transform 0.1s linear';
-
-    // canvas parallax shift
-    const canvas = document.getElementById('bg-canvas');
-    if (canvas) {
-      canvas.style.transform = `translate(${dx * -12}px, ${dy * -8}px)`;
-      canvas.style.transition = 'transform 0.15s linear';
-    }
-  });
-
-  hero.addEventListener('mouseleave', () => {
-    inner.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
-    inner.style.transition = 'transform 0.8s cubic-bezier(0.23,1,0.32,1)';
-    const canvas = document.getElementById('bg-canvas');
-    if (canvas) {
-      canvas.style.transform = 'translate(0,0)';
-      canvas.style.transition = 'transform 0.8s cubic-bezier(0.23,1,0.32,1)';
-    }
-  });
+  // Disabled parallax tilt effect
 })();
 
 // ── Magnetic Buttons ──
@@ -238,20 +162,7 @@ const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 
 // ── Pipe step hover depth ──
 (function initPipeDepth() {
-  if (isTouch) return;
-  document.querySelectorAll('.pipe-node').forEach((el, i) => {
-    el.addEventListener('mousemove', e => {
-      const r  = el.getBoundingClientRect();
-      const dx = ((e.clientX - r.left) / r.width  - 0.5) * 14;
-      const dy = ((e.clientY - r.top)  / r.height - 0.5) * 10;
-      el.style.transform  = `perspective(600px) rotateY(${dx}deg) rotateX(${-dy}deg) translateY(-6px)`;
-      el.style.transition = 'transform 0.08s linear';
-    });
-    el.addEventListener('mouseleave', () => {
-      el.style.transform  = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
-      el.style.transition = 'transform 0.55s cubic-bezier(0.23,1,0.32,1)';
-    });
-  });
+  // Disabled pipe node tilt effect
 })();
 
 // ── Nav scroll ──

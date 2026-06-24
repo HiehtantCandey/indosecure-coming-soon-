@@ -12,8 +12,8 @@
   --red-light: rgba(192,57,43,0.08);
   --red-border: rgba(192,57,43,0.2);
   --surface: rgba(255,255,255,0.7);
-  --mono: 'DM Mono', monospace;
-  --sans: 'DM Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: "Inter", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --nav-h: 64px;
   --pad: clamp(48px, 8vw, 96px);
   --w: 1080px;
@@ -24,6 +24,9 @@ html { scroll-behavior:smooth; -webkit-text-size-adjust:100% }
 
 body {
   font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 500;
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
@@ -228,23 +231,23 @@ nav.scrolled {
 
 .hero-title {
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 700;
   font-size: clamp(2.8rem, 7vw, 5.5rem);
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   opacity: 0;
   animation: fadeUp 0.8s ease 0.12s forwards;
 }
 .hero-title em {
   font-style: italic;
-  font-weight: 300;
+  font-weight: 700;
   color: var(--red);
 }
 
 .hero-sub {
   font-size: clamp(0.85rem, 1.4vw, 1rem);
-  font-weight: 300;
+  font-weight: 500;
   color: var(--ink-dim);
   line-height: 1.75;
   max-width: 500px;
@@ -390,22 +393,12 @@ nav.scrolled {
   padding: 11px 16px;
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-.chrome-dots { display: flex; gap: 6px; }
-.chrome-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.12);
-}
-.chrome-dots span:first-child { background: #f85149; }
-.chrome-dots span:nth-child(2) { background: #d29922; }
-.chrome-dots span:last-child  { background: #3fb950; }
 .chrome-title {
   font-family: var(--mono);
   font-size: 0.65rem;
   color: rgba(255,255,255,0.3);
   letter-spacing: 0.05em;
-  margin-left: 6px;
+  margin-left: 0;
 }
 
 .terminal-body {
@@ -490,7 +483,7 @@ nav.scrolled {
 }
 .section-header h2 {
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 700;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -538,7 +531,7 @@ nav.scrolled {
 }
 .pipe-title {
   font-family: var(--sans);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.82rem;
   color: var(--ink);
   margin-bottom: 8px;
@@ -625,7 +618,7 @@ nav.scrolled {
 .cap-card:hover .cap-icon { border-color: var(--red-border); background: var(--red-light); }
 .cap-card h3 {
   font-family: var(--sans);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.88rem;
   color: var(--ink);
   margin-bottom: 10px;
@@ -707,7 +700,7 @@ nav.scrolled {
 }
 .rm-phase {
   font-family: var(--sans);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9rem;
   color: var(--ink);
   margin-bottom: 12px;
@@ -760,7 +753,7 @@ nav.scrolled {
   cursor: pointer;
   font-family: var(--sans);
   font-size: 0.88rem;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--ink);
   gap: 16px;
   transition: color 0.2s;
@@ -806,7 +799,7 @@ nav.scrolled {
 }
 .final-cta h2 {
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 700;
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   letter-spacing: -0.02em;
   color: var(--ink);
